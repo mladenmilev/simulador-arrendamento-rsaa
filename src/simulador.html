@@ -473,7 +473,7 @@ body.assistente:not(.primeiro-passo) .inq-intro{display:none}
             <div class="split only-q" id="split" role="img" aria-label="Divisão do valor de referência RSAA pelos quartos"></div>
             <div class="tbl only-q">
               <table>
-                <thead><tr><th>Quarto</th><th class="num">Área p/ cálculo</th><th class="num">Máx. RSAA</th><th class="num">Por pessoa</th><th class="num">Proposta</th><th>Resultado</th></tr></thead>
+                <thead><tr><th>Quarto</th><th class="num">Área p/ cálculo</th><th class="num">Valor de referência</th><th class="num">Por pessoa</th><th class="num">Proposta</th><th>Resultado</th></tr></thead>
                 <tbody id="tbody"></tbody>
               </table>
             </div>
@@ -1303,9 +1303,9 @@ function render(L,maj,Lm){
     let st,ok=true;
     if(apt.auto)st='<span class="pill ok">Referência RSAA (automático)</span>';
     else if(!apt.prop)st='<span class="pill warn">Sem proposta</span>';
-    else if(apt.prop<=max)st='<span class="pill ok">Dentro do valor</span>';
+    else if(apt.prop<=max)st='<span class="pill ok">Dentro do valor de referência</span>';
     else{st=`<span class="pill bad">${eur(apt.prop-max)} acima</span>`;ok=false}
-    $("aptRes").innerHTML=`<dl class="tres"><dt>Máx. RSAA</dt><dd>${eur(max)}</dd><dt>Renda proposta</dt><dd>${apt.prop?eur(apt.prop):"–"}</dd><dt>Resultado</dt><dd>${st}</dd></dl>`;
+    $("aptRes").innerHTML=`<dl class="tres"><dt>Valor de referência</dt><dd>${eur(max)}</dd><dt>Renda proposta</dt><dd>${apt.prop?eur(apt.prop):"–"}</dd><dt>Resultado</dt><dd>${st}</dd></dl>`;
     add(ok, ok?"Renda proposta dentro do valor de referência do RSAA do apartamento.":"A renda proposta está acima do valor de referência do RSAA: para ter isenção de IRS tem de baixar; caso contrário, o contrato (legal) fica na tributação normal.");
     requisitos(add,fin,prazo,false);
     $("checklist").innerHTML=items.join("");
@@ -1329,11 +1329,11 @@ function render(L,maj,Lm){
     if(!r.rent)st='<span class="pill warn">Não arrendado</span>';
     else if(r.auto)st='<span class="pill ok">Referência RSAA (automático)</span>';
     else if(!r.prop)st='<span class="pill warn">Sem proposta</span>';
-    else if(r.prop<=max)st='<span class="pill ok">Dentro do valor</span>';
+    else if(r.prop<=max)st='<span class="pill ok">Dentro do valor de referência</span>';
     else{st=`<span class="pill bad">${eur(r.prop-max)} acima</span>`;allOk=false}
     if(r.rent){anyRent=true;sumRSAA+=r.prop&&r.prop<=max?r.prop:max}
     // data-l: nome da coluna, usado no telemóvel, onde cada quarto aparece como um cartão.
-    tb.insertAdjacentHTML("beforeend",`<tr><td class="c-q">Quarto ${i+1}${r.p===2?" (2 pessoas)":""}</td><td class="num c-a" data-l="Área p/ cálculo">${calcA.toLocaleString("pt-PT",{maximumFractionDigits:0})} m²</td><td class="num c-m" data-l="Máx. RSAA"><strong>${eur(max)}</strong></td><td class="num c-pp${r.p===2?"":" vazio"}" data-l="Por pessoa">${r.p===2?eur(per):"–"}</td><td class="num c-pr" data-l="Proposta">${r.prop?eur(r.prop):"–"}</td><td class="c-r">${st}</td></tr>`);
+    tb.insertAdjacentHTML("beforeend",`<tr><td class="c-q">Quarto ${i+1}${r.p===2?" (2 pessoas)":""}</td><td class="num c-a" data-l="Área p/ cálculo">${calcA.toLocaleString("pt-PT",{maximumFractionDigits:0})} m²</td><td class="num c-m" data-l="Valor de referência"><strong>${eur(max)}</strong></td><td class="num c-pp${r.p===2?"":" vazio"}" data-l="Por pessoa">${r.p===2?eur(per):"–"}</td><td class="num c-pr" data-l="Proposta">${r.prop?eur(r.prop):"–"}</td><td class="c-r">${st}</td></tr>`);
     const w=total>0?(r.a/total*100):0;
     sp.insertAdjacentHTML("beforeend",`<div class="${r.rent?"":"off"}" style="flex:${w} 1 0" title="Quarto ${i+1}: ${eur(max)}">Q${i+1} · ${eur(max)}</div>`);
   });
