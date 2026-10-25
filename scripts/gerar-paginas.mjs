@@ -147,7 +147,7 @@ function paginaConcelho(c, dados, todos, rankT2) {
       <li>Quarto de 10 m²: <strong>${eur(quartos[1])}</strong></li>
       <li>Quarto de 9 m²: <strong>${eur(quartos[2])}</strong></li>
     </ul>
-    <p class="hint">O arrendamento de quartos só é possível em contratos de residência temporária, com o inquilino a ter residência fiscal noutro concelho (Decreto-Lei n.º 97/2026, Anexo III, art. 3.º).</p>
+    <p class="hint">A lei prevê o arrendamento de quartos (partes da habitação) nos contratos de residência temporária, com um inquilino com residência fiscal noutro concelho (Decreto-Lei n.º 97/2026, Anexo III, art. 3.º, n.os 1 e 2). Para a residência permanente, não prevê essa possibilidade: antes de fazer um contrato deste tipo, recomenda-se confirmar com o IHRU e a Autoridade Tributária (AT), porque, sem suporte na lei, corre o risco de ser recusado.</p>
   </section>
 
   <section>
@@ -206,7 +206,7 @@ export const FAQ = [
   ["Qual é o valor de referência para tipologias acima de T5?",
    `É o valor de T5 mais um montante por cada quarto adicional, que conforme o concelho é de 50 €, 75 € ou 100 € (150 € em Lisboa) (nota ao anexo da ${PT}). Por exemplo, um T6 tem o valor do T5 mais um desses montantes.`],
   ["Posso arrendar um quarto no RSAA?",
-   `Sim, mas só em contratos de <strong>residência temporária</strong>, com um inquilino que tenha residência fiscal noutro concelho, por exemplo um estudante ou trabalhador deslocado (${DL}, art. 3.º). O quarto tem de ter janela para o exterior (ou varanda ou marquise em contacto direto com o exterior), e o inquilino acesso autónomo à entrada da habitação, a uma casa de banho completa e à cozinha. Em residência permanente só é possível arrendar a habitação inteira.`],
+   `A lei prevê-o nos contratos de <strong>residência temporária</strong>, com um inquilino que tenha residência fiscal noutro concelho, por exemplo um estudante ou trabalhador deslocado (${DL}, art. 3.º, n.os 1 e 2). O quarto tem de ter janela para o exterior (ou varanda ou marquise em contacto direto com o exterior), e o inquilino acesso autónomo à entrada da habitação, a uma casa de banho completa e à cozinha. Para a residência permanente, a lei não prevê essa possibilidade: antes de fazer um contrato deste tipo, recomenda-se confirmar com o IHRU e a Autoridade Tributária (AT), porque, sem suporte na lei, corre o risco de ser recusado.`],
   ["Como se calcula o valor de referência de um quarto?",
    `O valor da casa é repartido em proporção da área: <strong>valor do quarto = valor de referência da casa × área do quarto ÷ soma das áreas de todos os quartos</strong> (${PT}, art. 2.º, n.º 2). A área de um quarto com casa de banho privativa conta mais 25 %; a soma das áreas não é majorada. Sala, cozinha e casas de banho não contam. Exemplo: num T3 com valor de referência de 1193 € e quartos de 12, 10 e 9 m², o quarto de 12 m² tem um valor de referência de 461 €.`],
   ["Quais são os prazos mínimos dos contratos?",
@@ -293,7 +293,7 @@ function paginaCalculo(todos) {
       <li>Quarto de 9 m²: ${eur(L)} × 9 ÷ 31 = <strong>${eur(q(9))}</strong></li>
       <li>O quarto de 12 m² com casa de banho privativa conta como 15 m²: ${eur(L)} × 15 ÷ 31 = <strong>${eur(q(15))}</strong></li>
     </ul>
-    <p>Num quarto para 2 pessoas, o valor de referência é o do quarto; o simulador mostra também a metade por pessoa (${eur(Math.floor(q(12) / 2))} no quarto de 12 m²). Arrendar quartos no RSAA só é possível em residência temporária, com um inquilino com residência fiscal noutro concelho (${DL}, art. 3.º).</p>
+    <p>Num quarto para 2 pessoas, o valor de referência é o do quarto; o simulador mostra também a metade por pessoa (${eur(Math.floor(q(12) / 2))} no quarto de 12 m²). A lei prevê o arrendamento de quartos nos contratos de residência temporária, com um inquilino com residência fiscal noutro concelho (${DL}, art. 3.º, n.os 1 e 2). Para a residência permanente, não prevê essa possibilidade: recomenda-se confirmar com o IHRU e a AT antes de fazer um contrato deste tipo, porque, sem suporte na lei, corre o risco de ser recusado.</p>
     <p class="hint">O simulador arredonda os valores para baixo, ao euro, para a renda ficar sempre dentro do valor de referência.</p>
   </section>
 
@@ -375,7 +375,7 @@ function llmsTxt(todos) {
 Regras essenciais:
 - Valor de referência da casa: tabela por concelho e tipologia (Portaria n.º 454/2026/1, anexo). A área da casa não conta. Acima de T5: valor do T5 + 50, 75 ou 100 € por quarto a mais, conforme o concelho (150 € em Lisboa).
 - Majorações cumulativas: +10 % com estacionamento privativo; +10 % com certificado energético A ou superior (Portaria, art. 2.º, n.º 4).
-- Valor de um quarto: valor da casa × área do quarto ÷ soma das áreas de todos os quartos; um quarto com casa de banho privativa conta mais 25 % de área (Portaria, art. 2.º, n.º 2). Quartos só em residência temporária, com inquilino com residência fiscal noutro concelho (DL 97/2026, Anexo III, art. 3.º).
+- Valor de um quarto: valor da casa × área do quarto ÷ soma das áreas de todos os quartos; um quarto com casa de banho privativa conta mais 25 % de área (Portaria, art. 2.º, n.º 2). A lei prevê quartos nos contratos de residência temporária, com inquilino com residência fiscal noutro concelho (DL 97/2026, Anexo III, art. 3.º, n.os 1 e 2). Para residência permanente não prevê essa possibilidade: recomenda-se confirmar com o IHRU e a AT antes de um contrato deste tipo, sob risco de recusa por falta de suporte na lei.
 - Prazos mínimos: 3 anos em residência permanente; 3 meses, renovável, em residência temporária (art. 5.º).
 - Os valores de referência não incluem despesas (art. 4.º, n.º 3) e sobem a 1 de janeiro de cada ano pelo coeficiente de atualização das rendas (art. 4.º, n.º 2).
 - Adesão: o senhorio comunica o contrato às Finanças e submete-o na plataforma do IHRU até 15 de janeiro do ano seguinte (art. 6.º, n.º 3).
