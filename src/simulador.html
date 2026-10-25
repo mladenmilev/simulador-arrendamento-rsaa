@@ -514,7 +514,7 @@ body.assistente:not(.primeiro-passo) .inq-intro{display:none}
       </ul>
       <h3>O contrato</h3>
       <ol>
-        <li>Um contrato por quarto. Para ter isenção, a renda de cada quarto tem de ser igual ou inferior ao valor de referência do RSAA calculado acima; acima dele o contrato é legal, mas sem isenção. A lei prevê quartos nos contratos de residência temporária; para residência permanente não prevê essa possibilidade. Antes de um contrato deste tipo, confirme com o IHRU e a Autoridade Tributária (AT): sem suporte na lei, corre o risco de ser recusado. Em alternativa, arrende o apartamento inteiro.</li>
+        <li>Um contrato por quarto. Para ter isenção, a renda de cada quarto tem de ser igual ou inferior ao valor de referência do RSAA calculado acima; acima dele o contrato é legal, mas sem isenção. A lei prevê quartos nos contratos de residência temporária. Para residência permanente, confirme primeiro com o IHRU e a Autoridade Tributária (AT) que o contrato pode ficar no RSAA, ou arrende o apartamento inteiro.</li>
         <li>Prazo mínimo: 3 meses (renovável) para residência temporária; 3 anos para residência permanente.</li>
         <li>Residência temporária só se o inquilino tiver residência fiscal noutro concelho. Peça comprovativo.</li>
         <li>Pode ter duas pessoas no mesmo quarto: a lei exige no mínimo uma. As duas constam do contrato e o valor de referência do RSAA do quarto não aumenta.</li>
@@ -750,7 +750,7 @@ function requisitosInquilino(){
     "Residência permanente: prazo mínimo de 3 anos.",
     "Residência temporária: prazo mínimo de 3 meses (renovável) e só se tiver residência fiscal noutro concelho (ex.: estudante ou trabalhador deslocado).",
   ]:[
-    "Contrato de residência temporária: é a modalidade que a lei prevê para quartos (art. 3.º, n.os 1 e 2). Para residência permanente, confirme com o IHRU e a AT antes do contrato: sem suporte na lei, corre o risco de ser recusado.",
+    "Contrato de residência temporária: é a modalidade que a lei prevê para quartos. Para residência permanente, confirme primeiro com o IHRU e a AT.",
     "Tem de ter residência fiscal noutro concelho (ex.: estudante ou trabalhador deslocado).",
     "Prazo mínimo de 3 meses, renovável.",
     "O quarto tem de ter janela para o exterior e acesso à entrada, a uma casa de banho completa e à cozinha.",
@@ -1039,7 +1039,7 @@ const textoValorMaximo=(quarto,curto)=>curto
   :`É a renda mensal até à qual o contrato pode beneficiar do RSAA e da isenção de IRS para o senhorio. Não é um limite à renda: o senhorio pode pedir mais, e é legal, mas nesse caso o contrato segue a tributação normal. ${quarto?"Num quarto, o valor de referência da casa é repartido em proporção da área de cada quarto (Portaria n.º 454/2026/1, art. 2.º, n.º 2).":"Para um apartamento inteiro, depende do concelho, da tipologia e das majorações aplicáveis."}`;
 // Contas de IRS: tributação habitual das rendas (taxa autónoma, art. 72.º do CIRS), sem as despesas dedutíveis.
 // Quartos em residência permanente: a lei não os prevê (só na temporária, art. 3.º, n.º 2); aviso, não proibição.
-const AVISO_QUARTO_PERM="a lei prevê quartos nos contratos de residência temporária (DL 97/2026, Anexo III, art. 3.º, n.os 1 e 2) e não prevê essa possibilidade para a residência permanente. Antes de fazer um contrato deste tipo, confirme com o IHRU e a Autoridade Tributária (AT): sem suporte na lei, corre o risco de ser recusado.";
+const AVISO_QUARTO_PERM="a lei prevê quartos nos contratos de residência temporária. Confirme primeiro com o IHRU e a Autoridade Tributária (AT) que este contrato pode ficar no RSAA.";
 const SEM_DESPESAS="sem descontar despesas como IMI, condomínio ou obras";
 const NOTA_IRS=pct=>`Valores líquidos com a tributação habitual das rendas (taxa autónoma de IRS de ${pct} %), ${SEM_DESPESAS}, nem reduções de taxa para contratos longos.`;
 // «5616 € isentos de IRS contra 4500 € líquidos com a tributação habitual, à taxa autónoma de 25 %, sem descontar…»
@@ -1054,7 +1054,7 @@ function exportarRelatorio(acao){
   const conta=ten.wc?ten.a*1.25:ten.a;
   const reqs=[...document.querySelectorAll("#tReq li:not([data-renda]) span:last-child")].map(sp=>escRel(sp.textContent.trim()))
     .filter(t=>!/^O valor de referência do RSAA é o mesmo/.test(t)&&!/^O senhorio comunica o contrato/.test(t))
-    .map(t=>/^Contrato de residência temporária: é a modalidade/.test(t)?"<strong>Residência temporária</strong>, a modalidade que a lei prevê para quartos; para permanente, confirme com o IHRU e a AT (risco de recusa).":t);
+    .map(t=>/^Contrato de residência temporária: é a modalidade/.test(t)?"<strong>Residência temporária</strong>, a modalidade que a lei prevê para quartos. Para permanente, confirme primeiro com o IHRU e a AT.":t);
   const chips=[chipLocal(),[quarto?"porta":"casa",`${$("tip").value} · ${quarto?`um quarto de ${m2Rel(ten.a)}`:"apartamento inteiro"}`],
     ["euro",temRenda?`Renda de ${eur(ten.prop)} por mês`:"Renda por indicar"],chipExtras()].filter(Boolean);
   const titulo=!temRenda?"Valor de referência do RSAA":acima?"A sua renda e o RSAA":"A sua renda pode ficar no RSAA";
@@ -1344,7 +1344,7 @@ function render(L,maj,Lm){
   add(allOk&&anyRent, allOk?"Rendas propostas dentro do valor de referência do RSAA de cada quarto.":"Há rendas acima do valor de referência do RSAA: para terem isenção de IRS têm de baixar; caso contrário, esses contratos (legais) ficam na tributação normal.");
   const falhaRendas=!(allOk&&anyRent)?1:0;
   // DL 97/2026, Anexo III, art. 3.º, n.º 2: a lei só prevê partes da habitação nos contratos de residência temporária;
-  // não as proíbe expressamente na permanente, por isso é um aviso (risco de recusa), não uma falha.
+  // na permanente, recomenda-se confirmar com o IHRU e a AT: é um aviso, não uma falha.
   if(fin==="perm")add("aviso","<strong>Quartos em residência permanente:</strong> "+AVISO_QUARTO_PERM);
   requisitos(add,fin,prazo,true);
   add(!tooSmall, tooSmall?"Há quartos com menos de 6 m²: não cumprem o requisito mínimo.":"Todos os quartos têm pelo menos 6 m².");
@@ -1479,7 +1479,7 @@ function relatorio(acao){
     // No relatório, versões curtas das frases mais longas da lista do ecrã (o resultado já explica a renda).
     .map(([st,tx])=>/^(Há rendas acima|A renda proposta está acima)/.test(tx)?[st,`<strong>${quartos?(um?`Quarto ${acima[0].i} acima`:`Quartos ${acima.map(c=>c.i).join(", ")} acima`):"Renda acima"} do valor de referência</strong>`]
       :/^(Rendas propostas dentro|Renda proposta dentro)/.test(tx)?[st,`<strong>${quartos?"Rendas dentro do valor de referência de cada quarto":"Renda dentro do valor de referência"}</strong>`]
-      :/^Quartos em residência permanente/.test(tx)?[st,"<strong>Quartos em residência permanente:</strong> a lei só os prevê na residência temporária. Confirme com o IHRU e a AT antes do contrato (risco de recusa)."]
+      :/^Quartos em residência permanente/.test(tx)?[st,"<strong>Quartos em residência permanente:</strong> confirme primeiro com o IHRU e a AT que o contrato pode ficar no RSAA."]
       :/^Cada inquilino precisa/.test(tx)?[st,"Cada quarto com janela e acesso a casa de banho completa e cozinha"]
       :/^Despesas à parte/.test(tx)?[st,"Despesas à parte, definidas no contrato"]
       :/^Se a renda incluir despesas/.test(tx)?[st,"Com despesas incluídas, o total cobrado conta para o valor de referência"]
@@ -1511,7 +1511,7 @@ function relatorio(acao){
   else ver=relVer({estado:falhas||(quartos&&fin==="perm")?"fora":"ok",
     titulo:quartos&&fin==="perm"&&!falhas?"As rendas cabem no valor de referência, mas confirme a residência permanente":falhas?`${quartos?"As rendas cabem":"A renda cabe"} no valor de referência, mas há requisitos por cumprir`:quartos?"As rendas propostas cabem no RSAA":"A renda proposta cabe no RSAA",
     texto:falhas?"Sem cumprir todos os requisitos, o contrato não fica no RSAA. Veja os requisitos abaixo."
-      :quartos?`Cada quarto tem o seu valor de referência (abaixo). Com estas rendas, pode optar pelo RSAA e ficar <strong>isento de IRS</strong>.${fin==="perm"?" <strong>Atenção:</strong> a lei só prevê quartos em residência temporária; confirme com o IHRU e a AT antes do contrato.":""}`
+      :quartos?`Cada quarto tem o seu valor de referência (abaixo). Com estas rendas, pode optar pelo RSAA e ficar <strong>isento de IRS</strong>.${fin==="perm"?" <strong>Atenção:</strong> para quartos em residência permanente, confirme primeiro com o IHRU e a AT que o contrato pode ficar no RSAA.":""}`
       :`Para o contrato ser elegível para o RSAA, ${limite}. Com ${eur(somaProp)}, pode optar pelo RSAA e ficar <strong>isento de IRS</strong>.`,
     num:quartos?`${n} de ${n}<small> no RSAA</small>`:`${eur(somaProp)}<small> /mês</small>`,pequeno:quartos,
     escala:quartos?"":relEscala(somaProp,casa,`Renda proposta ${eur(somaProp)}`,`Valor de referência ${eur(casa)}`)});
